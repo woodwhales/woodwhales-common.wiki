@@ -68,7 +68,7 @@ WebhookRequestBodyFactory 数据请求对象工厂
 
 #### 组件关系图
 
-![](doc/images/woodwhales-common-webhook.png)
+![](https://github.com/woodwhales/woodwhales-common/blob/master/doc/images/woodwhales-common-webhook.png)
 
 ### 代码示例
 
