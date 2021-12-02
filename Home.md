@@ -1,62 +1,72 @@
 # woodwhales-common
 
-## 常用小工具
+> free business tools for develop business code quikcly
+> 
+> 本项目已发布至 maven 中央仓库：https://mvnrepository.com/artifact/cn.woodwhales.common/woodwhales-common
 
-### DataTool
+## 一、常用小工具
+
+### 1.1 DataTool
 
 > 旧集合转新集合操作
 
 使用示例：[cn/woodwhales/common/example/business/DataToolExample.java](https://github.com/woodwhales/woodwhales-common/blob/master/src/main/java/cn/woodwhales/common/example/business/DataToolExample.java)
 
-### CollectionMath
+### 1.2 CollectionMath
 
 > 集合元素交集、并集操作
 
 使用示例：[cn/woodwhales/common/example/business/collection/CollectionMathResultExample.java](https://github.com/woodwhales/woodwhales-common/blob/master/src/main/java/cn/woodwhales/common/example/business/collection/CollectionMathResultExample.java)
 
-### ChineseDataTool
+### 1.3 ChineseDataTool
 
 > 中文字段排序操作
 
 使用示例：[cn/woodwhales/common/example/business/chinese/ChineseDataToolExample.java](https://github.com/woodwhales/woodwhales-common/blob/master/src/main/java/cn/woodwhales/common/example/business/chinese/ChineseDataToolExample.java)
 
-### MybatisPlusExecutor
+### 1.4 MybatisPlusExecutor
 
 > mybatisPlus sql 执行器
 
-### ExcelTool
+### 1.5 ExcelTool
 
 > excel 文件读取操作
 
 使用示例：[cn/woodwhales/common/example/util/excel/ExcelToolExample.java](https://github.com/woodwhales/woodwhales-common/blob/master/src/main/java/cn/woodwhales/common/example/util/excel/ExcelToolExample.java)
 
-### DataSourceTool
+### 1.6 DataSourceTool
 
 >   数据库执行器
 
 使用示例：[cn/woodwhales/common/example/util/datasource/DataSourceToolExample.java](https://github.com/woodwhales/woodwhales-common/blob/master/src/main/java/cn/woodwhales/common/example/util/datasource/DataSourceToolExample.java)
 
-### TreeTool
+### 1.7 TreeTool
 
 >   list 转 tree
 
 使用示例：[cn/woodwhales/common/example/business/tree/TreeToolExample.java](https://github.com/woodwhales/woodwhales-common/blob/master/src/main/java/cn/woodwhales/common/example/business/tree/TreeToolExample.java)
 
-## webhook
+### 1.8 FileEncryptoTool
+
+> 将文件加密成功指定格式文件，将已加密成指定格式的文件解密回原格式文件
+
+使用示例：[cn/woodwhales/common/example/file/FileEncryptToolExample.java](https://github.com/woodwhales/woodwhales-common/blob/master/src/main/java/cn/woodwhales/common/example/file/FileEncryptToolExample.java)
+
+## 二、webhook
 
 通用 webhook 工具
 
-### 常用通讯产品接口文档
+### 2.1 常用通讯产品接口文档
 
 |  产品   | 接口文档  |
 |  ----  | ----  |
 |  企业微信  | https://work.weixin.qq.com/api/doc/90000/90136/91770  |
-| 钉钉  | https://developers.dingtalk.com/document/app/custom-robot-access |
+| 钉钉  | https://developers.dingtalk.com/document/robots/custom-robot-access |
 | 飞书  | https://open.feishu.cn/document/ukTMukTMukTM/ucTM5YjL3ETO24yNxkjN |
 
-### 架构设计
+### 2.2 架构设计
 
-#### 核心组件
+#### 2.2.1 核心组件
 
 WebhookRequestBody 数据请求对象
 
@@ -66,24 +76,24 @@ WebhookExecutorFactory 请求执行器工厂
 
 WebhookRequestBodyFactory 数据请求对象工厂
 
-#### 组件关系图
+#### 2.2.2 组件关系图
 
-![](https://github.com/woodwhales/woodwhales-common/blob/master/doc/images/woodwhales-common-webhook.png)
+![](https://github.com/woodwhales/woodwhales-common/raw/master/doc/images/woodwhales-common-webhook.png)
 
-### 代码示例
+### 2.3 代码示例
 
-#### spring-boot 项目使用示例
+#### 2.3.1 spring-boot 项目使用示例
 
 > 具体使用示例参见：
 >
-> [src\main\java\cn\woodwhales\common\example\webhook\ApplicationEventConfig.java](https://github.com/woodwhales/woodwhales-common/blob/master/src/main/java/cn/woodwhales/common/example/webhook/ApplicationEventConfig.java)
+> [src/main/java/cn/woodwhales/common/example/webhook/springboot/ApplicationEventConfig.java](https://github.com/woodwhales/woodwhales-common/blob/master/src/main/java/cn/woodwhales/common/example/webhook/springboot/ApplicationEventConfig.java)
 >
-> [src/main/java/cn/woodwhales/common/example/webhook/IndexController.java](https://github.com/woodwhales/woodwhales-common/blob/master/src/main/java/cn/woodwhales/common/example/webhook/IndexController.java)
+> [src/main/java/cn/woodwhales/common/example/webhook/springboot/IndexController.java](https://github.com/woodwhales/woodwhales-common/blob/master/src/main/java/cn/woodwhales/common/example/webhook/springboot/IndexController.java)
 
 步骤1：监听 cn.woodwhales.webhook.event.WebhookEvent 事件，并注入通知地址。
 
 ```java
-package cn.woodwhales.common.example.webhook;
+package cn.woodwhales.common.example.webhook.springboot;
 
 import cn.woodwhales.common.webhook.event.WebhookEvent;
 import cn.woodwhales.common.webhook.event.WebhookEventHandler;
@@ -126,7 +136,7 @@ public class ApplicationEventConfig {
 
     /**
      * 监听 WebhookEvent 事件
-     * @param webhookEvent
+     * @param webhookEvent WebhookEvent 事件
      */
     @EventListener
     public void handleCustomEvent(WebhookEvent webhookEvent) {
@@ -134,12 +144,13 @@ public class ApplicationEventConfig {
     }
 
 }
+
 ```
 
 步骤2：在业务代码中发布 WebhookEvent 事件即可。
 
 ```java
-package cn.woodwhales.common.example.webhook;
+package cn.woodwhales.common.example.webhook.springboot;
 
 import cn.woodwhales.common.webhook.event.WebhookEvent;
 import cn.woodwhales.common.webhook.event.WebhookEventFactory;
@@ -150,8 +161,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.Arrays;
+
 /**
- * webhook 使用示例
+ * springboot 项目使用 webhook 示例
  * @author woodwhales on 2021-07-16 20:46
  */
 @RestController
@@ -164,18 +177,21 @@ public class IndexController {
     private RuntimeException exception = new RuntimeException("报错啦");
 
     /**
-     *
-     * @param content
-     * @return
+     * 发送 webhook 通知
+     * @param content 要发送的内容
+     * @return 响应对象
      */
     @GetMapping("/send")
     public String send(@RequestParam("content") String content) {
 
-        // 方式1 显示创建指定webhook事件对象
+        // 方式1 不推荐，显示创建指定webhook事件对象
         example1(content);
 
-        // 方式1 不用显示创建指定webhook事件对象，根据通知发送链接自动识别创建对应的webhook事件对象
+        // 方式1 推荐，不用显示创建指定webhook事件对象，根据通知发送链接自动识别创建对应的webhook事件对象
         example2(content);
+
+        // 方式3 推荐，不带用户id信息，
+        example3(content);
 
         return "ok";
     }
@@ -189,10 +205,22 @@ public class IndexController {
     }
 
     private void example2(String content) {
-        WebhookEvent webhookEvent = WebhookEventFactory.newWebhookEvent(this, "测试标题", exception, request -> {
+        WebhookEvent webhookEvent = WebhookEventFactory.newWebhookEventWithUserId(this, "测试标题", exception, request -> {
+            request.addContent("content：", content);
+            request.addContent("key：", content);
+        }, Arrays.asList("xxx"));
+        applicationEventPublisher.publishEvent(webhookEvent);
+    }
+
+    private void example3(String content) {
+        final WebhookEvent webhookEvent = WebhookEventFactory.newWebhookEvent(this, "aaa", exception, request -> {
             request.addContent("content：", content);
             request.addContent("key：", content);
         });
+
+        // 发送到指定webhook，不使用默认配置的webhook
+        webhookEvent.setNoticeUrl("https://oapi.dingtalk.com/robot/send?access_token=yyy");
+
         applicationEventPublisher.publishEvent(webhookEvent);
     }
 
@@ -200,23 +228,23 @@ public class IndexController {
 
 ```
 
-#### 非 spring-boot 项目使用示例
+#### 2.3.2 非 spring-boot 项目使用示例
 
-> 具体使用示例参见：[src/main/java/cn/woodwhales/common/example/webhook/WebhookExecutorTest.java](https://github.com/woodwhales/woodwhales-common/blob/master/src/main/java/cn/woodwhales/common/example/webhook/WebhookExecutorTest.java)
+> 具体使用示例参见：[src/main/java/cn/woodwhales/common/example/webhook/nonspringboot/WebhookExecutorTest.java](https://github.com/woodwhales/woodwhales-common/blob/master/src/main/java/cn/woodwhales/common/example/webhook/nonspringboot/WebhookExecutorTest.java)
 
 方式1：
 
 ```java
 @Test
-public void DingTalkExecutor() {
-    String url = "https://oapi.dingtalk.com/robot/send?access_token=zzz";
+public static void DingTalkExecutor() {
+    String url = "https://oapi.dingtalk.com/robot/send?access_token=xxx";
 
     BaseWebhookRequestBody requestBody = WebhookRequestBodyFactory.newInstance(WebhookProductEnum.DING_TALK, "test title");
     requestBody.addContent("key1：", "value1");
     requestBody.addContent("key2：", "value2");
     requestBody.addContent("key3：", "value3");
 
-    GlobalInfo globalInfo = new GlobalInfo(new NullPointerException("报错啦"), "cn.woodwhales.webhook");
+    GlobalInfo globalInfo = new GlobalInfo(WebhookProductEnum.DING_TALK, new NullPointerException("报错啦"), "cn.woodwhales.webhook");
     requestBody.addGlobalInfo(globalInfo);
 
     WebhookExecutorFactory.execute(url, requestBody);
@@ -227,22 +255,22 @@ public void DingTalkExecutor() {
 
 ```java
 @Test
-public void WeComExecutor() {
-    String url = "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=yyy";
+public static void WeComExecutor() {
+    String url = "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=xxx";
 
     WebhookExecutorFactory.execute(WebhookProductEnum.WE_COM, url, "test title", req -> {
         req.addContent("key1：", "value1");
         req.addContent("key2：", "value2");
         req.addContent("key3：", "value3");
-        GlobalInfo globalInfo = new GlobalInfo(new NullPointerException("报错啦"), "cn.woodwhales.webhook");
+        GlobalInfo globalInfo = new GlobalInfo(WebhookProductEnum.WE_COM, new NullPointerException("报错啦"), "cn.woodwhales.webhook");
         req.addGlobalInfo(globalInfo);
     });
 }
 ```
 
-### 附件
+### 2.4 附件
 
-#### 组件关系图 plantUml 源码
+#### 2.4.1 组件关系图 plantUml 源码
 
 ```plantuml
 @startuml
